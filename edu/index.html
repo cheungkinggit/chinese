@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-HK"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>教育十則｜每日教育簡報</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:700px;padding:0 clamp(16px,5vw,34px) 48px;background:#fcfbf7;color:#152f33;font:16px/1.55 system-ui,"PingFang HK",sans-serif}header{padding:30px 0 16px;border-bottom:3px solid}header div,nav,footer{display:flex;align-items:center;justify-content:space-between}b,small,summary{color:#066e63}b{font:700 11px system-ui;letter-spacing:2px}h1{font:700 36px/1.2 Georgia,"Songti TC",serif;letter-spacing:2px;margin:10px 0 0}time,footer{font-size:13px;color:#586868}nav{justify-content:flex-start;gap:8px;padding:16px 0 2px}button,select{font:inherit;font-size:14px;border:1px solid #cbd5d1;background:transparent;color:inherit;padding:7px 15px;border-radius:24px;cursor:pointer}button[aria-pressed=true]{background:#125c54;color:white;border-color:#125c54}article{display:grid;grid-template-columns:clamp(88px,26vw,148px) 1fr;gap:clamp(13px,4vw,24px);padding:20px 0;border-bottom:1px solid #d8dfda}figure{position:relative;aspect-ratio:1;margin:3px 0;background:#e1ece6;border-radius:9px;overflow:hidden;display:grid;place-items:center;align-self:start;font:italic 32px Georgia;color:#357166}img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}small{display:block;font-size:12px;font-weight:600}h2{margin:5px 0;font-size:clamp(17px,4.6vw,21px);line-height:1.38}p{font-size:15px;margin:0;color:#48585a}summary{font-size:14px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:' ＋'}details[open] summary:after{content:' −'}a{display:inline-block;color:#07675b;padding:10px 0}footer{padding:25px 0}footer select{max-width:65%}aside{font-size:12px;color:#647272}
+</style>
+<header><div><b>EDU / DAILY</b><time></time></div><h1>教育十則</h1></header>
+<nav></nav><main>載入中…</main>
+<footer>往期簡報<select aria-label="選擇簡報日期"></select></footer>
+<aside>香港時間編輯 · 日期為原文刊出日 · 部分圖片為示意相片</aside>
+<script>
+const $=s=>document.querySelector(s),el=(tag,str)=>{let n=document.createElement(tag);n.textContent=str;return n},picker=$('select')
+let dates,items,seq=0
+async function read(path){let r=await fetch(path+'.json',{cache:'no-cache'});if(!r.ok)throw Error();return r.json()}
+function draw(f=0){
+ $('nav').replaceChildren();$('main').replaceChildren()
+ const match=(r,i)=>!i||(r[0]==='香港')===(i===1)
+ ;['全部','香港','國際'].forEach((t,i)=>{let b=el('button',t+' '+items.filter(r=>match(r,i)).length);b.setAttribute('aria-pressed',i===f);b.onclick=()=>draw(i);$('nav').append(b)})
+ items.forEach((row,i)=>{
+ if(!match(row,f))return
+ let [region,source,title,body,date,url,photo]=row
+ let card=el('article',''),fig=el('figure',String(i+1).padStart(2,'0')),pic=new Image(),box=el('div',''),d=el('details',''),a=el('a','閱讀原文 ↗')
+ pic.alt='';pic.loading=$('main').children.length<3?'eager':'lazy';pic.onerror=()=>pic.remove();pic.src=photo;fig.append(pic)
+ a.href=url;a.target='_blank';a.rel='noopener noreferrer'
+ d.append(el('summary',source+' · '+date.slice(5).replace('-','/')),a)
+ box.append(el('small',region),el('h2',title),el('p',body),d)
+ card.append(fig,box);$('main').append(card)
+ })
+}
+async function show(){
+ let token=++seq
+ try{
+ dates=await read('dates')
+ let day=dates.includes(location.hash.slice(1))?location.hash.slice(1):dates[0]
+ let data=await read(day);if(token!==seq)return
+ items=data;picker.replaceChildren(...dates.map((v,i)=>new Option((i?'':'最新 · ')+v,v)));picker.value=day
+ $('time').textContent=new Date(day+'T12:00:00+08:00').toLocaleDateString('zh-HK',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'long',day:'numeric',weekday:'short'})
+ draw();scrollTo(0,0)
+ }catch{$('main').textContent='簡報暫時未能載入，請稍後重新整理。'}
+}
+picker.onchange=()=>location.hash=picker.value===dates[0]?'':picker.value
+onhashchange=show;show()
+</script></html>
