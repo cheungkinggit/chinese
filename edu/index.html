@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-HK"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>King's EduNews｜每日教育簡報</title>
+<html lang="zh-HK"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>King’s News</title>
 <style>
 *{box-sizing:border-box}
 body{margin:auto;max-width:720px;background:#e1e6ed;color:#101e34;font:15px/1.48 system-ui,"PingFang HK",sans-serif}
@@ -13,7 +13,13 @@ article{display:grid;grid-template-columns:clamp(78px,24vw,134px) 1fr;gap:3.5%;p
 article:nth-child(even){background:#edf2f8}
 figure{position:relative;aspect-ratio:1;margin:1px 0;background:#d2dcea;border-radius:5px;overflow:hidden;display:grid;place-items:center;align-self:start;font:600 20px system-ui;color:#50627b}
 img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
-small{position:absolute;top:0;left:0;border-bottom-right-radius:4px;color:white;background:#0c1b35ed;padding:4px 7px;letter-spacing:.06em;font:700 11px system-ui}
+small{position:absolute;top:5px;left:5px;display:grid;place-items:center;width:24px;height:18px;font:16px/1 "Apple Color Emoji","Segoe UI Emoji",sans-serif;background:#fff;border-radius:3px;box-shadow:0 1px 4px #0004}
+.brand{display:flex;align-items:center;justify-content:center;gap:9px;background:#101f39;color:white;font:700 clamp(30px,8vw,40px)/1.1 Georgia,serif;letter-spacing:-1.15px;padding:14px 0 10px}
+.brand i{font-weight:400;color:#e4c38a}
+.mark{display:grid;place-items:center;font:700 22px/1 Georgia,serif;color:#101f39;background:#e4c38a;width:29px;height:32px;clip-path:polygon(0 0,25% 16%,50% 0,75% 16%,100% 0,100% 83%,50% 100%,0 83%);padding:3px 2px 2px 0}
+header{padding:5px 3.5% 8px;border-bottom:2px solid #c39b58}
+nav a{min-width:56px;text-align:center;padding:7px 12px}
+time{font-size:13px}
 h2{margin:0 0 4px;font-size:clamp(16px,4.45vw,20px);line-height:1.35}
 p{font-size:clamp(14px,3.8vw,16px);margin:0;color:#39485c}
 .meta,footer,aside{font-size:12px;color:#53637a}
@@ -24,7 +30,7 @@ footer,aside{background:white;padding:18px 3.5%}
 footer select{max-width:65%;border:1px solid #ccd5e3;background:white;color:#142a49;border-radius:5px;padding:8px}
 aside{padding-top:0}
 </style>
-<header><time></time><nav aria-label="新聞版面"><a href="./">EduNews</a><a href="?page=main">MainNews</a></nav></header>
+<div class="brand" role="heading" aria-level="1"><span class="mark" aria-hidden="true">K</span><span>King’s <i>News</i></span></div><header><time></time><nav aria-label="新聞版面"><a href="./">Edu</a><a href="?page=main">Main</a></nav></header>
 <main>載入中…</main>
 <footer>往期簡報<select aria-label="選擇簡報日期"></select></footer>
 <aside>香港時間編輯 · 日期為原文刊出日 · 部分圖片為示意相片</aside>
@@ -32,7 +38,14 @@ aside{padding-top:0}
 const $=s=>document.querySelector(s),el=(tag,str)=>{let n=document.createElement(tag);n.textContent=str;return n},picker=$('select')
 const general=new URLSearchParams(location.search).get('page')==='main'
 document.querySelectorAll('nav a')[+general].setAttribute('aria-current','page')
-document.title=general?"King's MainNews":"King's EduNews"
+document.title='King’s News · '+(general?'Main':'Edu')
+function badge(region){
+ let c=codes[region]||region
+ c=({USA:'US',UK:'GB'})[c]||c
+ let n=el('small',/^[A-Z]{2}$/.test(c)?String.fromCodePoint(...Array.from(c,x=>x.charCodeAt(0)+127397)):'🌐')
+ n.title=/^[A-Z]{2}$/.test(c)?new Intl.DisplayNames(['zh-HK'],{type:'region'}).of(c):'國際'
+ n.setAttribute('aria-label',n.title);n.setAttribute('role','img');return n
+}
 const codes={'香港':'HK','美國':'USA','英國':'UK','澳洲':'AU','澳大利亞':'AU','中國':'CN','日本':'JP','南韓':'KR','新加坡':'SG','加拿大':'CA','國際':'INTL','台灣':'TW','新西蘭':'NZ','歐盟':'EU','俄羅斯':'RU','德國':'DE','法國':'FR','印度':'IN','澳門':'MO'}
 let dates,items,seq=0
 async function read(path){let r=await fetch((general?'main/':'')+path+'.json',{cache:'no-cache'});if(!r.ok)throw Error();return r.json()}
@@ -41,7 +54,7 @@ function draw(){
  items.forEach((row,i)=>{
  let [region,source,title,body,date,url,photo]=row
  let card=el('article',''),fig=el('figure',String(i+1).padStart(2,'0')),pic=new Image(),box=el('div',''),d=el('div',''),a=el('a','閱讀原文 ↗')
- pic.alt='';pic.loading=$('main').children.length<3?'eager':'lazy';pic.onerror=()=>pic.remove();pic.src=photo;fig.append(pic,el('small',codes[region]||(/^[A-Z]{2,5}$/.test(region)?region:'INTL')))
+ pic.alt='';pic.loading=$('main').children.length<3?'eager':'lazy';pic.onerror=()=>pic.remove();pic.src=photo;fig.append(pic,badge(region))
  a.href=url;a.target='_blank';a.rel='noopener noreferrer'
  d.className='meta';d.append(el('span',source+' · '+date.slice(5).replace('-','/')),a)
  box.append(el('h2',title),el('p',body),d)
