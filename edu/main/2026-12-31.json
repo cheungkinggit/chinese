@@ -64,12 +64,22 @@
  ],
  [
   "RU",
-  "香港電台",
-  "普京與特朗普通話討論俄烏局勢",
-  "俄方表示，兩國領袖應俄方要求通話約40分鐘，亦談及古巴局勢。",
-  "2026-12-31",
-  "https://news.rthk.hk/rthk/ch/component/k2/1883454-20261231.htm",
-  "https://newsstatic.rthk.hk/images/mfile_1883454_1_M_20261231024948.jpg"
+  "UPI",
+  "元旦停火前特朗普通話普京，俄烏再換俘",
+  "特朗普表示，他與普京在新年停火前通話，並認為普京有意結束戰事。俄烏雙方亦再度交換戰俘。",
+  "2026-12-30",
+  "https://www.upi.com/Top_News/World-News/2026/12/30/ukraine-trump-talks-putin-cease-fire-prisoner-exchange/3221798651128/",
+  "https://newsstatic.rthk.hk/images/mfile_1883454_1_M_20261231024948.jpg",
+  [
+   [
+    "香港電台 · 普京與特朗普通話討論俄烏局勢",
+    "https://news.rthk.hk/rthk/ch/component/k2/1883454-20261231.htm"
+   ],
+   [
+    "Reuters · 俄方稱美國正籌備新一輪和談",
+    "https://www.reuters.com/world/europe/us-working-new-round-russia-ukraine-peace-talks-january-kremlin-says-2026-12-30/"
+   ]
+  ]
  ],
  [
   "LB",
@@ -91,12 +101,22 @@
  ],
  [
   "USA",
-  "香港電台",
-  "美國延長古巴東部部分空域飛行限制",
-  "美國聯邦航空局指軍事活動增加飛行風險，限制延至香港時間1月2日凌晨，涵蓋關塔那摩灣等地。",
-  "2026-12-31",
-  "https://news.rthk.hk/rthk/ch/component/k2/1883457-20261231.htm",
-  "https://newsstatic.rthk.hk/images/mfile_1883457_1_M_20261231042428.jpg"
+  "CBS Miami",
+  "古巴空域受限，邁阿密取消104班航班",
+  "美國延長飛行限制。由周一起，邁阿密國際機場已有104班涉及古巴的航班取消，旅客改期受阻。",
+  "2026-12-30",
+  "https://www.cbsnews.com/miami/news/miami-international-airport-cuba-flights-canceled-december-30-2026/",
+  "https://newsstatic.rthk.hk/images/mfile_1883457_1_M_20261231042428.jpg",
+  [
+   [
+    "香港電台 · 美國延長古巴東部部分空域飛行限制",
+    "https://news.rthk.hk/rthk/ch/component/k2/1883457-20261231.htm"
+   ],
+   [
+    "Local 10 · 旅客滯留古巴",
+    "https://www.local10.com/news/local/2026/12/30/americans-stranded-in-cuba-after-us-airstrike-disrupts-flights-across-caribbean/"
+   ]
+  ]
  ],
  [
   "SD",
@@ -109,12 +129,18 @@
  ],
  [
   "INTL",
-  "香港電台",
-  "美國原油庫存意外增加，國際油價下跌",
-  "倫敦布蘭特期油每桶收報87.03美元，跌2.6%。紐約期油收報76.36美元。",
-  "2026-12-31",
-  "https://news.rthk.hk/rthk/ch/component/k2/1883462-20261231.htm",
-  "https://newsstatic.rthk.hk/images/mfile_1883462_1_M_20261231061943.jpg"
+  "AP／Yahoo Finance",
+  "紐約期油下跌2.57美元",
+  "美聯社公布紐約商品交易所收市數據，明年2月交付的輕質原油期貨跌至每桶76.36美元。",
+  "2026-12-30",
+  "https://ca.finance.yahoo.com/news/bc-oils-200019625.html",
+  "https://newsstatic.rthk.hk/images/mfile_1883462_1_M_20261231061943.jpg",
+  [
+   [
+    "香港電台 · 美國原油庫存意外增加，國際油價下跌",
+    "https://news.rthk.hk/rthk/ch/component/k2/1883462-20261231.htm"
+   ]
+  ]
  ],
  [
   "SG",
@@ -127,11 +153,17 @@
  ],
  [
   "AU",
-  "ABC News",
-  "澳洲各地迎新年，悉尼午夜煙花放足12分鐘",
-  "悉尼港晚上9時先上演首場煙花，午夜再有12分鐘主場匯演。ABC 整理各大城市的觀賞地點及交通安排。",
-  "2026-12-30",
-  "https://www.abc.net.au/news/2026-12-30/new-years-eve-explainer-national-fireworks-transport/107506932",
-  "https://live-production.wcms.abc-cdn.net.au/c40b9d43f69c0a8ba9f85a5ad464aaca?impolicy=wcms_watermark_news&cropH=788&cropW=1400&xPos=0&yPos=26&width=862&height=485&imformat=generic"
+  "AP",
+  "悉尼跨年煙花規模歷來最大，警方加強戒備",
+  "主辦方表示，悉尼海港大橋、歌劇院及多艘躉船等地點將合共發放超過9公噸煙花。",
+  "2026-12-31",
+  "https://apnews.com/article/8c0870b9549ec039b8c807495641ce02",
+  "https://live-production.wcms.abc-cdn.net.au/c40b9d43f69c0a8ba9f85a5ad464aaca?impolicy=wcms_watermark_news&cropH=788&cropW=1400&xPos=0&yPos=26&width=862&height=485&imformat=generic",
+  [
+   [
+    "ABC News · 澳洲各地迎新年，悉尼午夜煙花放足12分鐘",
+    "https://www.abc.net.au/news/2026-12-30/new-years-eve-explainer-national-fireworks-transport/107506932"
+   ]
+  ]
  ]
 ]
