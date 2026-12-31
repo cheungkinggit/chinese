@@ -13,7 +13,8 @@ article{display:grid;grid-template-columns:clamp(78px,24vw,134px) 1fr;gap:3.5%;p
 article:nth-child(even){background:#edf2f8}
 figure{position:relative;aspect-ratio:1;margin:1px 0;background:#d2dcea;border-radius:5px;overflow:hidden;display:grid;place-items:center;align-self:start;font:600 20px system-ui;color:#50627b}
 img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
-small{position:absolute;top:5px;left:5px;display:grid;place-items:center;width:24px;height:18px;font:16px/1 "Apple Color Emoji","Segoe UI Emoji",sans-serif;background:#fff;border-radius:3px;box-shadow:0 1px 4px #0004}
+small{position:absolute;top:0;left:0;background:#101f39ee;color:white;border-radius:0 0 5px 0;font:700 11px/1 system-ui;letter-spacing:.05em;padding:5px 7px}
+.related{font-size:12px;color:#27558a;display:inline-block;padding:2px 0 5px;text-decoration:none}
 .brand{display:flex;align-items:center;justify-content:center;gap:9px;background:#101f39;color:white;font:700 clamp(30px,8vw,40px)/1.1 Georgia,serif;letter-spacing:-1.15px;padding:14px 0 10px}
 .brand i{font-weight:400;color:#e4c38a}
 .mark{display:grid;place-items:center;font:700 22px/1 Georgia,serif;color:#101f39;background:#e4c38a;width:29px;height:32px;clip-path:polygon(0 0,25% 16%,50% 0,75% 16%,100% 0,100% 83%,50% 100%,0 83%);padding:3px 2px 2px 0}
@@ -30,21 +31,16 @@ footer,aside{background:white;padding:18px 3.5%}
 footer select{max-width:65%;border:1px solid #ccd5e3;background:white;color:#142a49;border-radius:5px;padding:8px}
 aside{padding-top:0}
 </style>
-<div class="brand" role="heading" aria-level="1"><span class="mark" aria-hidden="true">K</span><span>King’s <i>News</i></span></div><header><time></time><nav aria-label="新聞版面"><a href="./">Edu</a><a href="?page=main">Main</a></nav></header>
+<div class="brand" role="heading" aria-level="1"><span class="mark" aria-hidden="true">K</span><span>King’s <i>News</i></span></div><header><time></time><nav aria-label="新聞版面"><a href="?v=5">Edu</a><a href="?page=main&amp;v=5">Main</a></nav></header>
 <main>載入中…</main>
 <footer>往期簡報<select aria-label="選擇簡報日期"></select></footer>
 <aside>香港時間編輯 · 日期為原文刊出日 · 部分圖片為示意相片</aside>
 <script>
 const $=s=>document.querySelector(s),el=(tag,str)=>{let n=document.createElement(tag);n.textContent=str;return n},picker=$('select')
-const general=new URLSearchParams(location.search).get('page')==='main'
-document.querySelectorAll('nav a')[+general].setAttribute('aria-current','page')
-document.title='King’s News · '+(general?'Main':'Edu')
+let general
 function badge(region){
- let c=codes[region]||region
- c=({USA:'US',UK:'GB'})[c]||c
- let n=el('small',/^[A-Z]{2}$/.test(c)?String.fromCodePoint(...Array.from(c,x=>x.charCodeAt(0)+127397)):'🌐')
- n.title=/^[A-Z]{2}$/.test(c)?new Intl.DisplayNames(['zh-HK'],{type:'region'}).of(c):'國際'
- n.setAttribute('aria-label',n.title);n.setAttribute('role','img');return n
+ const code=codes[region]||region
+ return el('small',({GB:'UK',US:'USA'})[code]||(/^[A-Z]{2,5}$/.test(code)?code:'INTL'))
 }
 const codes={'香港':'HK','美國':'USA','英國':'UK','澳洲':'AU','澳大利亞':'AU','中國':'CN','日本':'JP','南韓':'KR','新加坡':'SG','加拿大':'CA','國際':'INTL','台灣':'TW','新西蘭':'NZ','歐盟':'EU','俄羅斯':'RU','德國':'DE','法國':'FR','印度':'IN','澳門':'MO'}
 let dates,items,seq=0
@@ -58,20 +54,34 @@ function draw(){
  a.href=url;a.target='_blank';a.rel='noopener noreferrer'
  d.className='meta';d.append(el('span',source+' · '+date.slice(5).replace('-','/')),a)
  box.append(el('h2',title),el('p',body),d)
+ for(const [name,link] of row[7]||[]){
+ if(!link.startsWith('https://'))continue
+ let extra=el('a',name+' ↗');extra.className='related';extra.href=link;extra.target='_blank';extra.rel='noopener noreferrer';box.append(extra,el('br',''))
+ }
  card.append(fig,box);$('main').append(card)
  })
 }
 async function show(){
  let token=++seq
+ general=new URLSearchParams(location.search).get('page')==='main'
+ document.querySelectorAll('nav a').forEach((a,i)=>{if(i===+general)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
+ document.title='King’s News · '+(general?'Main':'Edu')
+ scrollTo(0,0)
  try{
  dates=await read('dates')
  let day=dates.includes(location.hash.slice(1))?location.hash.slice(1):dates[0]
- let data=await read(day);if(token!==seq)return
+ if(token!==seq)return;let data=await read(day);if(token!==seq)return
  items=data;picker.replaceChildren(...dates.map((v,i)=>new Option((i?'':'最新 · ')+v,v)));picker.value=day
  $('time').textContent=new Date(day+'T12:00:00+08:00').toLocaleDateString('zh-HK',{timeZone:'Asia/Hong_Kong',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'})
  draw();scrollTo(0,0)
- }catch{$('main').textContent='簡報暫時未能載入，請稍後重新整理。'}
+ }catch{if(token!==seq)return;$('main').textContent='簡報暫時未能載入，請稍後重新整理。'}
 }
-picker.onchange=()=>location.hash=picker.value===dates[0]?'':picker.value
-onhashchange=show;show()
+
+document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+ e.preventDefault();history.pushState(null,'',a.href);show()
+})
+onpopstate=show
+picker.onchange=()=>{history.pushState(null,'',location.search+(picker.value===dates[0]?'':'#'+picker.value)||location.pathname);show()}
+show()
 </script></html>
